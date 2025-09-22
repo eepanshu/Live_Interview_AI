@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "AI Interview Assistant",
+  "version": "1.0",
+  "description": "AI-powered interview assistant with voice detection and screen sharing detection",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs",
+    "background"
+  ],
+  "host_permissions": [
+  "https://api-inference.huggingface.co/*",
+  "https://api.ocr.space/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Interview Assistant",
+    "default_icon": {
+      "16": "bot.png",
+      "32": "bot.png",
+      "48": "bot.png",
+      "128": "bot.png"
+    }
+  },
+  "commands": {
+    "toggle_assistant_visibility": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H"
+      },
+      "description": "Show/Hide assistant window"
+    },
+    "toggle_always_on_top": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+T"
+      },
+      "description": "Toggle assistant window Always-on-top"
+    },
+    "quick_peek": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+P"
+      },
+      "description": "Show assistant briefly then auto-hide"
+    },
+    "toggle_keep_open": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K"
+      },
+      "description": "Toggle Keep Open (disable auto-minimize)"
+    }
+  },
+  "icons": {
+    "16": "bot.png",
+    "32": "bot.png",
+    "48": "bot.png",
+    "128": "bot.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assistant.html", "styles.css", "assistant.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

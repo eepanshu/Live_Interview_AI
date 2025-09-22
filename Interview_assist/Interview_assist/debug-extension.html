@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug AI Interview Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .debug-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success { background: rgba(34, 197, 94, 0.3); }
+        .error { background: rgba(239, 68, 68, 0.3); }
+        .info { background: rgba(59, 130, 246, 0.3); }
+        button {
+            background: #22c55e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #16a34a;
+        }
+        .code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .floating-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        .floating-btn:hover {
+            transform: scale(1.1);
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Debug AI Interview Assistant</h1>
+        
+        <div class="debug-section">
+            <h2>Extension Status</h2>
+            <div id="extensionStatus" class="status info">Checking extension status...</div>
+            <button onclick="checkExtension()">Check Extension</button>
+            <button onclick="reloadExtension()">Reload Extension</button>
+        </div>
+
+        <div class="debug-section">
+            <h2>Manual Triggers</h2>
+            <div id="triggerStatus" class="status info">Ready to test triggers</div>
+            <button onclick="triggerAssistant()">Show Assistant</button>
+            <button onclick="hideAssistant()">Hide Assistant</button>
+            <button onclick="testKeyboardShortcut()">Test Alt+A</button>
+        </div>
+
+        <div class="debug-section">
+            <h2>Console Logs</h2>
+            <div id="consoleLogs" class="code">
+                <div>Open browser console (F12) to see detailed logs</div>
+                <div>Look for messages starting with "AI Interview Assistant:"</div>
+            </div>
+            <button onclick="clearConsole()">Clear Console</button>
+        </div>
+
+        <div class="debug-section">
+            <h2>Quick Fixes</h2>
+            <div class="code">
+                <strong>If extension is not working:</strong><br>
+                1. Go to chrome://extensions/<br>
+                2. Find "AI Interview Assistant"<br>
+                3. Click the refresh button (🔄)<br>
+                4. Make sure it's enabled (toggle should be ON)<br>
+                5. Refresh this page<br><br>
+                
+                <strong>If assistant doesn't appear:</strong><br>
+                1. Press Alt + A<br>
+                2. Or press Ctrl + Shift + A<br>
+                3. Or click the floating 🤖 button (top-right)<br>
+                4. Check console for error messages<br><br>
+                
+                <strong>For Google Meet:</strong><br>
+                1. Go to meet.google.com<br>
+                2. Join a meeting<br>
+                3. Look for the floating 🤖 button<br>
+                4. Click it to show the assistant
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <h2>Test Commands</h2>
+            <div class="code">
+                <strong>Keyboard Shortcuts:</strong><br>
+                • Alt + A - Toggle assistant<br>
+                • Ctrl + Shift + A - Show assistant<br>
+                • Alt + A (again) - Hide assistant<br><br>
+                
+                <strong>Manual Triggers:</strong><br>
+                • Click the floating 🤖 button<br>
+                • Use the buttons above<br>
+                • Check browser console for logs
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating trigger button -->
+    <div class="floating-btn" id="floatingTrigger" onclick="triggerAssistant()" title="Click to show AI Assistant">🤖</div>
+
+    <script>
+        function checkExtension() {
+            const status = document.getElementById('extensionStatus');
+            if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
+                status.textContent = 'Extension is loaded and ready!';
+                status.className = 'status success';
+                console.log('Extension ID:', chrome.runtime.id);
+            } else {
+                status.textContent = 'Extension not detected. Make sure it\'s loaded in chrome://extensions/';
+                status.className = 'status error';
+            }
+        }
+
+        function reloadExtension() {
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                chrome.runtime.reload();
+                status.textContent = 'Extension reloaded!';
+                status.className = 'status success';
+            } else {
+                status.textContent = 'Cannot reload - extension not detected';
+                status.className = 'status error';
+            }
+        }
+
+        function triggerAssistant() {
+            const status = document.getElementById('triggerStatus');
+            console.log('Manual trigger clicked');
+            
+            // Try to trigger the assistant
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                chrome.runtime.sendMessage({ action: 'toggleAssistant' }, (response) => {
+                    if (chrome.runtime.lastError) {
+                        console.log('Error:', chrome.runtime.lastError);
+                        status.textContent = 'Error triggering assistant: ' + chrome.runtime.lastError.message;
+                        status.className = 'status error';
+                    } else {
+                        status.textContent = 'Assistant trigger sent!';
+                        status.className = 'status success';
+                    }
+                });
+            } else {
+                status.textContent = 'Extension not available';
+                status.className = 'status error';
+            }
+        }
+
+        function hideAssistant() {
+            const status = document.getElementById('triggerStatus');
+            console.log('Hide assistant requested');
+            status.textContent = 'Hide request sent!';
+            status.className = 'status info';
+        }
+
+        function testKeyboardShortcut() {
+            const status = document.getElementById('triggerStatus');
+            status.textContent = 'Press Alt + A to test the keyboard shortcut';
+            status.className = 'status info';
+        }
+
+        function clearConsole() {
+            console.clear();
+            document.getElementById('consoleLogs').innerHTML = 'Console cleared. Check for new logs.';
+        }
+
+        // Auto-check extension status on load
+        window.addEventListener('load', () => {
+            checkExtension();
+            console.log('Debug page loaded. Extension status checked.');
+        });
+
+        // Listen for messages from the extension
+        window.addEventListener('message', (event) => {
+            console.log('Message received:', event.data);
+        });
+
+        // Monitor for assistant container
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === 'childList') {
+                    const assistantContainer = document.getElementById('ai-assistant-container');
+                    if (assistantContainer) {
+                        console.log('Assistant container detected!');
+                        document.getElementById('triggerStatus').textContent = 'Assistant container found!';
+                        document.getElementById('triggerStatus').className = 'status success';
+                    }
+                }
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    </script>
+</body>
+</html>

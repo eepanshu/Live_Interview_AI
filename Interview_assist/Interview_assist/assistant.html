@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="ai-assistant" class="assistant-overlay">
+        <div class="assistant-header">
+            <h3>AI Interview Assistant</h3>
+            <div class="controls">
+                <button id="screenshot-btn" title="Screenshot: Ctrl+S">📷</button>
+                <button id="solve-btn" title="Solve: Ctrl+E">💡</button>
+                <button id="clear-btn" title="Clear: Ctrl+C">🗑️</button>
+                <button id="copy-btn" title="Copy last response: Ctrl+Shift+C">📋</button>
+                <button id="enlarge-btn" title="Toggle Large Text">🔎</button>
+                <button id="mute-btn" title="Mute: Ctrl+L">🔇</button>
+                <button id="scroll-btn" title="Scroll: Ctrl+F">📜</button>
+                <button id="ocr-btn" title="Run OCR on image or paste: Ctrl+O">📝</button>
+                <button id="transparency-btn" title="Transparency: Ctrl+/">👁️</button>
+                <button id="hide-btn" title="Hide: Ctrl+H">👁️‍🗨️</button>
+                <button id="screen-share-btn" title="Manual Screen Share Toggle: Ctrl+Shift+S">🖥️</button>
+                <button id="quit-btn" title="Quit: Ctrl+Q">❌</button>
+            </div>
+        </div>
+        
+        <div class="assistant-content">
+            <div id="ai-suggestions" class="suggestions">
+                <p>AI Assistant Ready! Ask me anything about your interview.</p>
+            </div>
+            
+            <div class="resume-section">
+                <h4>📄 Resume Upload</h4>
+                <input type="file" id="resume-upload" accept=".pdf,.txt" style="display: none;">
+                <button id="upload-btn" class="upload-btn">Upload Resume</button>
+                <div id="resume-status" class="resume-status">No resume uploaded</div>
+            </div>
+            
+            <div class="input-section">
+                <textarea id="question-input" placeholder="Ask a question about your interview or resume..."></textarea>
+                <button id="ask-btn">Ask AI</button>
+            </div>
+
+            <div class="resume-section">
+                <h4>📝 OCR</h4>
+                <input type="file" id="ocr-upload" accept="image/*" style="display: none;">
+                <button id="ocr-upload-btn" class="upload-btn">Upload Image for OCR</button>
+                <div id="ocr-status" class="resume-status">Tip: You can also paste an image (Ctrl+V)</div>
+            </div>
+            
+            <div class="status-indicators">
+                <div id="screen-share-status" class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>Screen Share Safe</span>
+                </div>
+                <div id="ai-status" class="status-indicator">
+                    <span class="status-dot active"></span>
+                    <span>AI Connected</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assistant.js"></script>
+</body>
+</html>

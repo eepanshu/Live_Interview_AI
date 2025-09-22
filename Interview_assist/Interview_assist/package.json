@@ -1,0 +1,23 @@
+{
+  "name": "ai-interview-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered interview assistant with screen sharing detection",
+  "main": "background.js",
+  "scripts": {
+    "build": "echo 'No build process needed for this extension'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linting configured'"
+  },
+  "keywords": [
+    "interview",
+    "ai",
+    "assistant",
+    "browser-extension",
+    "video-call",
+    "screen-sharing"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
